@@ -1,0 +1,11 @@
+/target/
+/.idea/
+/*.iml
+
+# Disposable agent and browser-automation artefacts
+/.playwright-mcp/
+/.playwright/
+/playwright-report/
+/blob-report/
+/test-results/
+/.claude/

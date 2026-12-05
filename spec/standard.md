@@ -1,0 +1,11 @@
+# Validation contract
+
+The [OHTF Python library](https://github.com/ohtf/nhs-number-py) is the reference. Java follows the [shared test fixture](../src/test/resources/conformance/README.md) and uses Java return types. It does not generate or disguise numbers.
+
+- `standardiseFormat` returns ten ASCII digits or `Optional.empty()`. It accepts compact or consistently spaced or hyphenated `3-3-4` strings, and trims surrounding Unicode whitespace. It rejects mixed separators and non-ASCII digits. The integer overload accepts `0` through `9999999999` and left-pads with zeroes. Prefer strings at input boundaries to preserve leading zeroes.
+- Both checksum helpers take exactly nine ASCII digits and return `OptionalInt.empty()` for malformed input. A Modulus 11 result of `10` cannot match a check digit.
+- `regionOf` classifies by inclusive numeric range without checking the date or checksum. `NumberRange` exposes the named boundaries independently of validation. The combined England, Wales and Isle of Man region does not distinguish its members. `EIRE` covers the ten-digit segment of the Irish IHI, not a complete IHI.
+- `isValid` requires Modulus 11 outside the Scottish range. For CHI it also requires a valid `DDMMYY` calendar date and accepts Modulus 11 or Modulus 10 by default. `checkMod10: false` disables the latter. Map `00`–`68` to 2000–2068 and `69`–`99` to 1969–1999 to match Python's `%y`.
+- `ValidationOptions` can require a region. Without that requirement, a number can pass validation even outside a named range, as in the shared fixture. Null input is unparseable. Passing null options to the explicit options overload yields `false` rather than removing a caller's constraint.
+
+Sources: [NHS Data Dictionary: NHS Number](https://www.datadictionary.nhs.uk/attributes/nhs_number.html), [Public Health Scotland: CHI operations](https://code.publichealthscotland.scot/phsmethods/articles/chi-operations.html#changes-to-chi-numbers-august-2026-inclusion-of-modulus-10-check), and the [reference range definitions](https://github.com/ohtf/nhs-number-py/blob/36e6a40e4b4359454f67b7df0ad16594e6fbf41e/nhs_number/constants.py). A result never establishes issuance or patient identity.

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Run Java and shared conformance tests. Install JDK 17+ and Maven 3.9 first.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+if ! command -v mvn >/dev/null; then
+  printf '%s\n' 'Install Maven 3.9 and make mvn available on PATH.' >&2
+  exit 1
+fi
+exec mvn -B test "$@"
