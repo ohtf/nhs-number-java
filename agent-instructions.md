@@ -14,7 +14,7 @@ This is the OHTF Java NHS-family identifier validator. It is not a patient-recor
 ## Workflow
 
 - Run `s/test`, `s/build`, `reuse lint`, `zizmor --strict-collection .` and `git diff --check` before committing. GitHub CI also exercises JDK 17 and 21. Use conventional commits with DCO sign-off.
-- Local repository only. Do not create a remote, push, publish or post without approval. Set up required CI and branch protection when creating a remote.
+- The [OHTF GitHub repository](https://github.com/ohtf/nhs-number-java) starts with the Solo protection baseline on `main`: required CI, no force pushes or deletion, and automatic cleanup of merged PR branches. Reassess the protection tier before accepting regular contributors, publishing packages or recommending live use. Do not push, publish or post without approval.
 
 ## Publicity
 

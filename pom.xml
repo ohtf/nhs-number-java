@@ -10,6 +10,12 @@
   <description>Standardise, validate and classify NHS numbers and Scottish CHI numbers.</description>
   <url>https://openhealthtechnology.org/projects/nhs-number/</url>
 
+  <scm>
+    <connection>scm:git:https://github.com/ohtf/nhs-number-java.git</connection>
+    <developerConnection>scm:git:ssh://git@github.com/ohtf/nhs-number-java.git</developerConnection>
+    <url>https://github.com/ohtf/nhs-number-java</url>
+  </scm>
+
   <licenses>
     <license>
       <name>MIT License</name>
