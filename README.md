@@ -4,7 +4,7 @@ Standardise, validate and classify NHS numbers and Scottish CHI numbers in Java.
 
 ## Quick start
 
-This is a prototype, not yet on Maven Central. With JDK 17 or newer and Maven 3.9, install it into your local Maven repository:
+This is a prototype. To install it into your local Maven repository from source, use JDK 17 or newer and Maven 3.9:
 
 ```sh
 git clone https://github.com/ohtf/nhs-number-java.git
@@ -18,7 +18,7 @@ Add this to your project's `<dependencies>`:
 <dependency>
   <groupId>org.openhealthtechnology</groupId>
   <artifactId>nhs-number-java</artifactId>
-  <version>0.1.0-SNAPSHOT</version>
+  <version>0.1.0</version>
 </dependency>
 ```
 
@@ -39,7 +39,7 @@ class Example {
 }
 ```
 
-If you don't use Maven in your application, `mvn package` builds a standalone library JAR at `target/nhs-number-java-0.1.0-SNAPSHOT.jar`. Add it to the classpath. Its automatic module name is `org.openhealthtechnology.nhsnumber`.
+If you don't use Maven in your application, `mvn package` builds a standalone library JAR at `target/nhs-number-java-0.1.0.jar`. Add it to the classpath. Its automatic module name is `org.openhealthtechnology.nhsnumber`.
 
 ## Java API
 
