@@ -12,6 +12,8 @@ The [OHTF contribution policy](https://github.com/ohtf/.github/blob/main/CONTRIB
 2. Run [Stage Maven Central release](https://github.com/ohtf/nhs-number-java/actions/workflows/maven-central.yml) from `main` with the version in `pom.xml`. Approve the `maven-central` environment job. It builds, signs and uploads the bundle for validation, with automatic publishing disabled. Check the Portal for an existing deployment for that version before retrying a failed run.
 3. After validation, check the deployment in the [Central Portal](https://central.sonatype.com/publishing/deployments). It should contain the expected POM, binary, sources and Javadoc under `org.openhealthtechnology`. Approve publication there, then verify that the release resolves from Maven Central in a separate application. Publishing is irreversible.
 
+To check CI signing after setting or rotating the signing secrets, run the workflow with `dry_run` enabled and the current version in `pom.xml`. This works for a version already in Central. The protected job builds and signs the bundle on the runner without using a Portal token or uploading anything.
+
 ### Recover publishing access
 
 - Keep a passphrase-protected GPG secret-key export and its revocation certificate in restricted off-machine storage, such as the OHTF Bitwarden vault or an encrypted offline backup. Keep the passphrase separately. Confirm the export can be imported into a fresh GPG keyring and used to sign a test file. Check that another authorised maintainer can recover the namespace if the primary Portal account is lost.
